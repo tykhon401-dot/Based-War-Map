@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Based War Map</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="map-app">
+      <div id="map"></div>
+
+      <header class="brand-bar">
+        <div class="brand">
+          <div>
+            <strong>BASED WAR MAP</strong>
+          </div>
+        </div>
+        <select class="language-select" id="languageSelect" aria-label="Мова інтерфейсу">
+          <option value="uk">UA</option>
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+        </select>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Увімкнути темну тему">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+          <span id="themeLabel">Темна тема</span>
+        </button>
+      </header>
+
+      <div class="map-search">
+        <div class="search-row">
+          <input id="searchInput" type="search" placeholder="Введіть назву міста..." />
+          <button id="searchButton" aria-label="Знайти місто">→</button>
+        </div>
+        <div class="search-shortcuts">
+          <button id="historyButton" type="button" aria-label="Недавні пошуки" title="Недавні пошуки">↻</button>
+          <button id="favoritesButton" type="button" aria-label="Збережені місця" title="Збережені місця">☆</button>
+          <button id="savePlaceButton" type="button" aria-label="Зберегти місце" title="Зберегти місце" disabled>＋</button>
+        </div>
+        <div class="search-list" id="searchList" role="list" hidden></div>
+      </div>
+
+      <button class="mobile-controls-toggle" id="mobileControlsToggle" type="button" aria-controls="mapControls" aria-expanded="false">
+        <span aria-hidden="true">☷</span>
+        <span id="controlsLabel">Інструменти</span>
+        <span class="controls-chevron" aria-hidden="true">⌄</span>
+      </button>
+
+      <div class="map-controls is-collapsed" id="mapControls">
+        <button class="measure-button" id="measureButton" type="button" title="Виміряти відстань">
+          <span>⌁</span>
+          <span id="distanceLabel">Відстань</span>
+        </button>
+        <button class="area-button" id="areaButton" type="button" title="Виміряти площу">
+          <span>▱</span>
+          <span id="areaLabel">Площа</span>
+        </button>
+        <label class="cities-button active" id="citiesButton" title="Показати або сховати контури міст">
+          <input id="citiesCheckbox" type="checkbox" checked />
+          <span class="cities-check"></span>
+          <span id="citiesLabel">Міста</span>
+        </label>
+        <button class="side-control-button reset-view-button" id="resetViewButton" type="button" title="Скинути вигляд карти">
+          <span aria-hidden="true">⌖</span>
+          <span id="resetViewLabel">Скинути вигляд</span>
+        </button>
+        <label class="file-button" id="fileButton" for="importInput" title="Завантажити файл карти">
+          <span class="file-button-icon" aria-hidden="true">↑</span>
+          <span id="uploadLabel">Завантажити карту</span>
+          <small id="fileName">CAL · KML · GeoJSON</small>
+        </label>
+        <button class="side-control-button backup-export-button" id="backupExportButton" type="button" title="Експортувати резервну копію">
+          <span aria-hidden="true">↓</span>
+          <span id="backupExportLabel">Експорт</span>
+        </button>
+        <button class="side-control-button backup-import-button" id="backupImportButton" type="button" title="Відновити резервну копію">
+          <span aria-hidden="true">↑</span>
+          <span id="backupImportLabel">Імпорт</span>
+        </button>
+      </div>
+      <input id="importInput" type="file" accept=".cal,.kml,.xml,.json,.geojson" hidden />
+      <input id="backupInput" type="file" accept=".json,application/json" hidden />
+
+      <div class="map-status" id="updateStatus" role="status" aria-live="polite">Оновлено сьогодні</div>
+      <div class="undo-toast" id="undoToast" role="status" hidden>
+        <span id="undoMessage"></span>
+        <button id="undoButton" type="button">Скасувати</button>
+      </div>
+
+      <div class="attribution" id="attribution">Супутникові дані: Esri World Imagery · OpenStreetMap</div>
+
+      <dialog class="rename-dialog" id="renameDialog">
+        <form id="renamePlaceForm">
+          <h2 id="renameTitle">Перейменувати місце</h2>
+          <label for="renamePlaceInput" id="renameLabel">Назва</label>
+          <input id="renamePlaceInput" type="text" maxlength="64" required />
+          <div class="rename-actions">
+            <button id="renameCancelButton" type="button">Скасувати</button>
+            <button id="renameSaveButton" type="submit">Зберегти</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
